@@ -1,0 +1,25 @@
+name: Render Animated Short
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies in references/source
+        working-directory: references/source
+        run: npm install
+      - name: Render Remotion short
+        working-directory: references/source
+        run: npx remotion render src/index.ts Main out/short.mp4 --gl=angle --angle-backend=swiftshader
+      - name: Upload rendered short
+        uses: actions/upload-artifact@v4
+        with:
+          name: animated-short
+          path: references/source/out/short.mp4
