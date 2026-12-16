@@ -17,7 +17,7 @@ jobs:
         run: npm install
       - name: Render Remotion short
         working-directory: references/source
-        run: npx remotion render src/index.ts Main out/short.mp4 --gl=angle --angle-backend=swiftshader
+        run: npx remotion render src/index.ts Film out/short.mp4 --gl=angle --angle-backend=swiftshader
       - name: Upload rendered short
         uses: actions/upload-artifact@v4
         with:
